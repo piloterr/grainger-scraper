@@ -15,8 +15,8 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Grainger Product API](#grainger-product-api) | `/v2/grainger/product` | 2 | Get a Grainger US or Canada product page |
-| [Grainger Search API](#grainger-search-api) | `/v2/grainger/search` | 2 | Search Grainger US or Canada by keyword, category URL or SKU. Returns product listings, category branches and suggestions via browser rendering. |
+| [Grainger Product API](#grainger-product-api) | `/v2/grainger/product` | 200 | Get a Grainger US or Canada product page |
+| [Grainger Search API](#grainger-search-api) | `/v2/grainger/search` | 200 | Search Grainger US or Canada by keyword, category URL or SKU. Returns product listings, category branches and suggestions via browser rendering. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Get a Grainger US or Canada product page: SKU, brand, price, images, description and specs via browser rendering.
 
-`GET | POST https://api.piloterr.com/v2/grainger/product` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/grainger/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -182,7 +182,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Grainger US or Canada by keyword, category URL or SKU. Returns product listings, category branches and suggestions via browser rendering.
 
-`GET | POST https://api.piloterr.com/v2/grainger/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/grainger/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -330,7 +330,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/grainger/product` **2**, `/v2/grainger/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/grainger/product` **200**, `/v2/grainger/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Grainger API return?
 
