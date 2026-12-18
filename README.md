@@ -8,15 +8,15 @@
 
 The **Piloterr Grainger Scraper API** lets you extract public data from Grainger as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Grainger Product API** — Get a Grainger US or Canada product page: SKU, brand, price, images, description and specs via browser rendering.
-- **Grainger Search API** — Search Grainger US or Canada by keyword, category URL or SKU.
+- **Grainger Product API** — Grainger product API: get a Grainger US or Canada product page with SKU, brand, price, images, description and technical specifications.
+- **Grainger Search API** — Grainger search API: search Grainger US or Canada by keyword or category URL, with product listings, category branches and suggested products.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Grainger Product API](#grainger-product-api) | `/v2/grainger/product` | 200 | Get a Grainger US or Canada product page |
-| [Grainger Search API](#grainger-search-api) | `/v2/grainger/search` | 200 | Search Grainger US or Canada by keyword, category URL or SKU. Returns product listings, category branches and suggestions via browser rendering. |
+| [Grainger Product API](#grainger-product-api) | `/v2/grainger/product` | 200 | Grainger product API |
+| [Grainger Search API](#grainger-search-api) | `/v2/grainger/search` | 200 | Grainger search API |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Grainger Product API
 
-Get a Grainger US or Canada product page: SKU, brand, price, images, description and specs via browser rendering.
+Grainger product API: get a Grainger US or Canada product page with SKU, brand, price, images, description and technical specifications.
 
 `GET | POST https://api.piloterr.com/v2/grainger/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -180,7 +180,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Grainger Search API
 
-Search Grainger US or Canada by keyword, category URL or SKU. Returns product listings, category branches and suggestions via browser rendering.
+Grainger search API: search Grainger US or Canada by keyword or category URL, with product listings, category branches and suggested products.
 
 `GET | POST https://api.piloterr.com/v2/grainger/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
