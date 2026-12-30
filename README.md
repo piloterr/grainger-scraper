@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Grainger Scraper API by Piloterr – scrape Grainger data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=grainger-scraper"><img src="images/banner.png" alt="Grainger Scraper API by Piloterr – scrape Grainger data as JSON" width="100%"></a>
 </p>
 
 # Grainger Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=grainger-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Grainger Scraper API** lets you extract public data from Grainger as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
 - **Grainger Product API** — Grainger product API: get a Grainger US or Canada product page with SKU, brand, price, images, description and technical specifications.
-- **Grainger Search API** — Grainger search API: search Grainger US or Canada by keyword or category URL, with product listings, category branches and suggested products.
+- **Grainger Search API** — Search Grainger US or Canada by keyword, SKU or category URL and get products with SKU and price, or the category branches to browse.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
 | [Grainger Product API](#grainger-product-api) | `/v2/grainger/product` | 200 | Grainger product API |
-| [Grainger Search API](#grainger-search-api) | `/v2/grainger/search` | 200 | Grainger search API |
+| [Grainger Search API](#grainger-search-api) | `/v2/grainger/search` | 200 | Search Grainger US or Canada by keyword, SKU or category URL and get products with SKU and price, or the category branches to browse. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=grainger-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -56,8 +56,8 @@ Grainger product API: get a Grainger US or Canada product page with SKU, brand, 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `query` | string | ✅ | SKU, full Grainger product URL, or relative `/product/...` path. |
-| `region` | string | — | Grainger country when `query` is not a full URL (default: `com`). |
-| `return_page_source` | boolean | — | When `true`, return rendered HTML as `{"result": "..."}` instead of JSON. Defaults to `false`. |
+| `region` | string | — | Grainger country when `query` is a SKU or a path. Accepts `com` (United States, USD, default) or `ca` (Canada, CAD). |
+| `return_page_source` | boolean | — | When true, the response is the rendered HTML of the page in a `return` field instead of the product fields. Defaults to false. |
 
 ### Python example
 
@@ -161,18 +161,18 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `sku` | string |  |
-| `url` | string |  |
-| `brand` | string |  |
-| `model` | string |  |
-| `price` | number |  |
-| `title` | string |  |
-| `images` | string[] |  |
-| `region` | string |  |
-| `currency` | string |  |
-| `product_id` | string |  |
-| `description` | string |  |
-| `specifications` | object |  |
+| `sku` | string | Grainger item number. |
+| `url` | string | Product page URL; with a bare SKU query, the search URL that led to it. |
+| `brand` | string | Brand of the product. |
+| `model` | string | Manufacturer model number. |
+| `price` | number | Price shown on the page, in the currency field's currency. |
+| `title` | string | Name of the product. |
+| `images` | string[] | URLs of the product images. |
+| `region` | string | Country site that was read, com or ca. |
+| `currency` | string | Currency code of the price, such as USD or CAD. |
+| `product_id` | string | Internal Grainger product identifier from the page. |
+| `description` | string | Product description text. |
+| `specifications` | object | Technical specifications as label and value pairs. |
 | `specifications.Brand` | string |  |
 | `specifications.Series` | string |  |
 | `specifications.Micron Rating` | string |  |
@@ -180,7 +180,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Grainger Search API
 
-Grainger search API: search Grainger US or Canada by keyword or category URL, with product listings, category branches and suggested products.
+Search Grainger US or Canada by keyword, SKU or category URL and get products with SKU and price, or the category branches to browse.
 
 `GET | POST https://api.piloterr.com/v2/grainger/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -188,9 +188,9 @@ Grainger search API: search Grainger US or Canada by keyword or category URL, wi
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword, full Grainger search/category URL, category path, or SKU. |
-| `region` | string | — | Grainger country when `query` is not a full URL (default: `com`). |
-| `return_page_source` | boolean | — | When `true`, return rendered HTML as `{"result": "..."}` instead of JSON. Defaults to `false`. |
+| `query` | string | ✅ | Keyword, SKU, category path, or full Grainger search or category URL. A full URL also sets the region. |
+| `region` | string | — | Grainger store: com for the United States (USD, default) or ca for Canada (CAD). Leave it out when query is a full URL. |
+| `return_page_source` | boolean | — | Return the rendered HTML in a return field instead of the parsed results. |
 
 ### Python example
 
@@ -225,6 +225,7 @@ type GraingerSearch = {
     title?: string;
   }[];
   total_results?: number;
+  results?: Record<string, unknown>[];
 };
 
 const params = new URLSearchParams({
@@ -280,13 +281,14 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `query` | string |  |
-| `region` | string |  |
-| `categories[]` | object[] |  |
+| `url` | string | Grainger page that was read. |
+| `query` | string | Keyword from the page URL; absent for category URLs. |
+| `region` | string | Store used: com or ca. |
+| `categories[]` | object[] | Category branches (title, url) offered for a broad query. |
 | `categories[].url` | string |  |
 | `categories[].title` | string |  |
-| `total_results` | integer |  |
+| `total_results` | integer | Product count shown by Grainger, or the number of items read when none is shown. |
+| `results` | object[] | Products read from the page: sku, title, url, price, currency. |
 
 ## Code examples in other languages
 
@@ -315,7 +317,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Grainger plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Grainger plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=grainger-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -331,7 +333,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/grainger/product` **200**, `/v2/grainger/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/grainger/product` **200**, `/v2/grainger/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=grainger-scraper) for plans.
 
 ### What data does the Grainger API return?
 
@@ -378,20 +380,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=grainger-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=grainger-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=grainger-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=grainger-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Grainger is a trademark of its respective owner. This repository is not affiliated with or endorsed by Grainger. Examples are released under the MIT license.</sub>
